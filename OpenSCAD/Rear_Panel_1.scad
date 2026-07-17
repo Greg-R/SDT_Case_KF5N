@@ -1,0 +1,139 @@
+// T41-3 Rear Panel
+
+$fn = 60;
+
+panel_width = 290.0;
+panel_height = 120.0;
+panel_thickness = 4.0;
+flange_thickness = 3.0;
+flange_width = 260.0;
+flange_height = 6.0;
+
+module back_panel() {
+
+difference() {
+cube([panel_width, panel_height, panel_thickness], center = true);
+
+// Coaxial power
+translate([-130, -40, 0])    
+    cylinder(h = panel_thickness + 1, d = 8.5, center = true);
+
+// Fuse    
+translate([-130, -20, 0])    
+    cylinder(h = panel_thickness + 1, d = 12.5, center = true);
+ 
+// Speaker    
+translate([-105, -40, 0])    
+    cylinder(h = panel_thickness + 1, d = 8.5, center = true); 
+
+// Key
+translate([-90, -40, 0])    
+    cylinder(h = panel_thickness + 1, d = 8.5, center = true);
+    
+// Panel thickness has to be reduced for speaker and key connectors.
+translate([-97.5, -40, 2])    
+cube([35, 20, 4], center = true);
+    
+    
+// Key
+translate([-68, -40, 0])    
+    cylinder(h = panel_thickness + 1, d = 16.5, center = true);
+    
+// USB, two screw holes and one square opening.
+translate([-51.5, -40, 0])    
+    cylinder(h = panel_thickness + 1, d = 3.5, center = true);
+translate([-37.5, -40, 0])    
+cube([15, 15, panel_thickness + 1], center = true);
+translate([-23.5, -40, 0])    
+    cylinder(h = panel_thickness + 1, d = 3.5, center = true);
+
+// Coax Connector
+translate([130, 30, 0])    
+    cylinder(h = panel_thickness + 1, d = 9.0, center = true);
+// Coax Connector mounting holes.  First is upper left.
+translate([130 - 6.25, 30 + 6.25, 0])    
+    cylinder(h = panel_thickness + 1, d = 3.5, center = true);
+translate([130 + 6.25, 30 + 6.25, 0])    
+    cylinder(h = panel_thickness + 1, d = 3.5, center = true);
+translate([130 - 6.25, 30 - 6.25, 0])    
+    cylinder(h = panel_thickness + 1, d = 3.5, center = true);
+translate([130 + 6.25, 30 - 6.25, 0])    
+    cylinder(h = panel_thickness + 1, d = 3.5, center = true);
+
+// Upper corner holes
+translate([-145 + 4, 60.0 - 4.0, 0])    
+    cylinder(h = panel_thickness + 1, d = 3.5, center = true);
+translate([145 - 4, 60.0 - 4.0, 0])    
+    cylinder(h = panel_thickness + 1, d = 3.5, center = true);
+    
+}  // /End back_panel
+} // End module back_panel
+
+// Now make a module for the flanges.
+
+module flanges() {
+    // Upper flange
+  translate([-flange_width/2, panel_height/2 - flange_thickness, panel_thickness/2])    
+cube([flange_width, flange_thickness, flange_height]);
+    // Lower flange
+  translate([-flange_width/2, -panel_height/2 + 0, panel_thickness/2])    
+cube([flange_width, flange_thickness, flange_height]);
+    // Strengthening rib
+      translate([0, 0, panel_thickness/2 + flange_height/2])    
+cube([flange_thickness, panel_height, flange_height], center = true);
+}
+
+module flange_holes() {
+    // Leftmost lower flange hole
+    translate([-125, 60 - flange_thickness/2, 5])
+    rotate([90, 0, 0])
+    cylinder(h = 20.0, d = 3.5, center = true);
+    // Next lower flange hole
+    translate([-75, 60 - flange_thickness/2, 5])
+    rotate([90, 0, 0])
+    cylinder(h = 20.0, d = 3.5, center = true);
+    // Next lower flange hole
+    translate([-25, 60 - flange_thickness/2, 5])
+    rotate([90, 0, 0])
+    cylinder(h = 20.0, d = 3.5, center = true);
+}
+
+module power_amp_openings() {
+// Power Amplifier opening
+translate([panel_width/4, 0, 0])    
+cube([72, 95, panel_thickness + 1], center = true);
+
+// Power Amplifier mounting holes.  First is upper left.
+translate([42.5, 54, 0])    
+    cylinder(h = panel_thickness + 1, d = 4.0, center = true);
+translate([42.5, -54, 0])    
+    cylinder(h = panel_thickness + 1, d = 4.0, center = true);
+translate([102.25, 54, 0])    
+    cylinder(h = panel_thickness + 1, d = 4.0, center = true);
+translate([102.25, -54, 0])    
+    cylinder(h = panel_thickness + 1, d = 4.0, center = true);
+// Flange cut-outs to clear bolt heads
+translate([42.5, 54, 2])    
+    cylinder(h = flange_height + 1, d = 7.0, center = false);
+translate([42.5, -54, 2])    
+    cylinder(h = flange_height + 1, d = 7.0, center = false);
+translate([102.25, 54, 2])    
+    cylinder(h = flange_height + 1, d = 7.0, center = false);
+translate([102.25, -54, 2])    
+    cylinder(h = flange_height + 1, d = 7.0, center = false);
+}
+
+
+difference() {
+union() {
+  back_panel();
+  flanges();
+}
+
+power_amp_openings();
+
+flange_holes();
+mirror([1, 0, 0]) flange_holes();
+mirror([0, 1, 0]) flange_holes();
+mirror([1, 0, 0]) mirror([0, 1, 0]) flange_holes();
+}
