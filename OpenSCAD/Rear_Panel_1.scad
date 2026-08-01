@@ -3,7 +3,7 @@
 $fn = 60;
 
 panel_width = 290.0;
-panel_height = 120.0;
+panel_height = 130.0;
 panel_thickness = 4.0;
 flange_thickness = 3.0;
 flange_width = 266.0;
@@ -15,38 +15,34 @@ difference() {
 cube([panel_width, panel_height, panel_thickness], center = true);
 
 // Coaxial power
-translate([-130, -40, 0])    
+translate([-130, -30, 0])    
     cylinder(h = panel_thickness + 1, d = 8.5, center = true);
-translate([-130, -40, 1])    
+translate([-130, -30, 1])    
     cylinder(h = panel_thickness + 1, d = 11.0);
-
-// Fuse    
-//translate([-130, -20, 0])    
-//    cylinder(h = panel_thickness + 1, d = 12.5, center = true);
  
 // Speaker    
-translate([-105, -40, 0])    
+translate([-105, -30, 0])    
     cylinder(h = panel_thickness + 1, d = 8.5, center = true); 
 
 // Key
-translate([-90, -40, 0])    
+translate([-90, -30, 0])    
     cylinder(h = panel_thickness + 1, d = 8.5, center = true);
     
 // Panel thickness has to be reduced for speaker and key connectors.
-translate([-97.5, -40, 2])    
+translate([-97.5, -30, 2])    
 cube([35, 20, 4], center = true);
     
     
 // Key
-translate([-68, -40, 0])    
+translate([-68, -30, 0])    
     cylinder(h = panel_thickness + 1, d = 16.5, center = true);
     
 // USB, two screw holes and one square opening.
-translate([-51.5, -40, 0])    
+translate([-51.5, -30, 0])    
     cylinder(h = panel_thickness + 1, d = 3.5, center = true);
-translate([-37.5, -40, 0])    
+translate([-37.5, -30, 0])    
 cube([15, 15, panel_thickness + 1], center = true);
-translate([-23.5, -40, 0])    
+translate([-23.5, -30, 0])    
     cylinder(h = panel_thickness + 1, d = 3.5, center = true);
 
 // Coax Connector
@@ -72,9 +68,9 @@ translate([130 + 6.25, 30 - 6.25, 3])
     cylinder(h = panel_thickness, d = 7.4, center = true);
 
 // Upper corner holes
-translate([-145 + 4, 60.0 - 4.0, 0])    
+translate([-145 + 4, 60.0 - 4.0 + 5, 0])    
     cylinder(h = panel_thickness + 1, d = 3.5, center = true);
-translate([145 - 4, 60.0 - 4.0, 0])    
+translate([145 - 4, 60.0 - 4.0 + 5, 0])    
     cylinder(h = panel_thickness + 1, d = 3.5, center = true);
     
 }  // /End back_panel
@@ -85,25 +81,25 @@ power_dist_vert_spacing = 41.0;
 power_dist_horiz_spacing = 54.6;
 module power_dist_mount() {
 
-    translate([-120, -15.0, 0])    
+    translate([-120, -10, 0])    
     cylinder(h = panel_thickness/2 + mount_height, d = 8.0);
-    translate([-120, -15.0 + power_dist_vert_spacing, 0])    
+    translate([-120, -10.0 + power_dist_vert_spacing, 0])    
     cylinder(h = panel_thickness/2 + mount_height, d = 8.0);
-    translate([-120 + power_dist_horiz_spacing, -15.0, 0])    
+    translate([-120 + power_dist_horiz_spacing, -10.0, 0])    
     cylinder(h = panel_thickness/2 + mount_height, d = 8.0);
-    translate([-120 + power_dist_horiz_spacing, -15.0 + power_dist_vert_spacing, 0])    
+    translate([-120 + power_dist_horiz_spacing, -10.0 + power_dist_vert_spacing, 0])    
     cylinder(h = panel_thickness/2 + mount_height, d = 8.0);    
 }
 
 module power_dist_mount_holes() {
  
-    translate([-120, -15.0, 0])    
+    translate([-120, -10.0, 0])    
     cylinder(h = 10, d = 4.0, center = true);
-    translate([-120, -15.0 + power_dist_vert_spacing, 0])    
+    translate([-120, -10.0 + power_dist_vert_spacing, 0])    
     cylinder(h = 10, d = 4.0, center = true);
-     translate([-120 + power_dist_horiz_spacing, -15.0, 0])     
+     translate([-120 + power_dist_horiz_spacing, -10.0, 0])     
         cylinder(h = 10, d = 4.0, center = true);
-      translate([-120 + power_dist_horiz_spacing, -15.0 + power_dist_vert_spacing, 0])      
+      translate([-120 + power_dist_horiz_spacing, -10.0 + power_dist_vert_spacing, 0])      
         cylinder(h = 10, d = 4.0, center = true);
 }
 
@@ -114,11 +110,11 @@ module flanges() {
   translate([-flange_width/2, panel_height/2 - flange_thickness, panel_thickness/2])    
 cube([flange_width, flange_thickness, flange_height]);
     // Lower flange
-  translate([-flange_width/2, -panel_height/2 + 0, panel_thickness/2])    
-cube([flange_width, flange_thickness, flange_height]);
+  translate([-flange_width/2, -panel_height/2 + 10, panel_thickness/2])    
+cube([flange_width, flange_thickness, flange_height + 6]);
     // Strengthening rib
-      translate([0, 0, panel_thickness/2 + flange_height/2])    
-cube([flange_thickness, panel_height, flange_height], center = true);
+      translate([0, 5, panel_thickness/2 + flange_height/2])    
+cube([flange_thickness, panel_height - 10, flange_height], center = true);
 }
 
 module flange_holes() {
@@ -169,19 +165,19 @@ union() {
   power_dist_mount();
 }
 
-power_amp_openings();
+translate([0, 5, 0]) power_amp_openings();
 power_dist_mount_holes();
 
 flange_holes();
-mirror([1, 0, 0]) flange_holes();
-mirror([0, 1, 0]) flange_holes();
-mirror([1, 0, 0]) mirror([0, 1, 0]) flange_holes();
+mirror([1, 0, 0]) flange_holes();  // Top flange.
+translate([0, 0, 3.5]) mirror([0, 1, 0]) flange_holes();  // Bottom flange.
+translate([0, 0, 3.5]) mirror([1, 0, 0]) mirror([0, 1, 0]) flange_holes();  // Bottom flange.
 }
 
 // Flange support.
 
 module flange_support() {
-translate([130, 51, 2])
+translate([130, 56, 2])
 rotate([90, 0, 90])
 linear_extrude(3)
 polygon([[0, 0], [6, 0], [6, 6]]);
@@ -199,4 +195,5 @@ translate([-50, 0, 0]) flange_support();
 
 all_flange_supports();
 
+translate([0, 10, 0])
 mirror([0, 1, 0]) all_flange_supports();

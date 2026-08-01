@@ -23,7 +23,7 @@ translate([button_x + 55.0 - 9.5 - 2.5, -button_y + 10 - 2.5, 0])
     cube([5, 5, panel_thickness/2 + 1.6], center = false);
 }
 
-module back_panel() {
+module front_panel() {
 
 difference() {
 union() {
@@ -34,8 +34,6 @@ switch_matrix_bosses();
 // On-off switch
 translate([134, -37.0, 0])    
     cylinder(h = panel_thickness + 1, d = 6.5, center = true);
-//translate([134, -38.0, 1])    
-//    cylinder(h = panel_thickness + 1, d = 11.0);
 
 // Switch Matrix. 18 button holes and 4 mounting holes.
 button_space = 18.0;  // x and y spacing same.
@@ -88,7 +86,7 @@ translate([145 - 4, 60.0 - 4.0 + 5, 0])
     cylinder(h = panel_thickness + 1, d = 3.5, center = true);
     
 }  // /End difference
-} // End module back_panel
+} // End module front_panel
 
 
 // Now make a module for the flanges.
@@ -102,7 +100,7 @@ cube([flange_width, flange_thickness, flange_height]);
 cube([flange_width, flange_thickness, flange_height + 6]);
     // Strengthening rib
 translate([0, 5, panel_thickness/2 + flange_height/2])    
-cube([flange_thickness, panel_height -10, flange_height], center = true);
+cube([flange_thickness, panel_height - 10, flange_height], center = true);
 }
 
 module flange_holes() {
@@ -158,7 +156,7 @@ translate([display_x + 63.75 - 2.5, display_y - 35.3 - 2.5, 0])
 
 difference() {
 union() {
-  back_panel();
+  front_panel();
   flanges();
   display_bosses();
 //    switch_matrix_bosses();
