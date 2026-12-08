@@ -33,16 +33,18 @@ translate([-97.5, -30, 2])
 cube([35, 20, 4], center = true);
     
     
-// Key
-translate([-68, -30, 0])    
-    cylinder(h = panel_thickness + 1, d = 16.5, center = true);
+// Microphone connector
+translate([-66, -30, 0])    
+    cylinder(h = panel_thickness + 1, d = 16.4, center = true);
+    translate([-66, -30, 0])    
+    cylinder(h = panel_thickness + 1, d = 22.4);
     
 // USB, two screw holes and one square opening.
-translate([-51.5, -30, 0])    
+translate([-48.0, -30, 0])    
     cylinder(h = panel_thickness + 1, d = 3.5, center = true);
-translate([-37.5, -30, 0])    
+translate([-34.0, -30, 0])    
 cube([15, 15, panel_thickness + 1], center = true);
-translate([-23.5, -30, 0])    
+translate([-20.0, -30, 0])    
     cylinder(h = panel_thickness + 1, d = 3.5, center = true);
 
 // Coax Connector
